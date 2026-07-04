@@ -90,3 +90,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+
+# ───── Graftcode examples (generated / runtime artifacts) ─────
+# React app scaffolded during the dotnet-react-frontend walkthrough
+dotnet-react-frontend/trip-frontend/
+# Gateway output (build.log already covered by *.log above)
+ugm*.json

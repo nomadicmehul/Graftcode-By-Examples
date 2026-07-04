@@ -20,8 +20,25 @@ The goal of this repo is to serve as a practical reference for:
 | Folder | Description |
 | :--- | :--- |
 | [`py-ai-backend/`](py-ai-backend/) | Python energy-price calculator exposed as an MCP server, both as a local `FastMCP` script and via Docker + the GraftCode Gateway. Follows the [Expose MCP (Python) quick-start](https://academy.graftcode.com/quick-start/expose-mcp/python). |
+| [`dotnet-react-frontend/`](dotnet-react-frontend/) | **Frontend → Backend.** A React app calls a .NET `TripBudget` method as a typed npm package (a "Graft") — cross-language, no REST client, no DTOs, no OpenAPI. |
+| [`js-mcp-backend/`](js-mcp-backend/) | **AI (MCP) → Backend.** A plain JS `TripBudget` module is auto-exposed as MCP tools; Claude discovers and calls the real methods — no MCP server code, no schemas. |
 
 More examples will be added over time as I explore additional GraftCode features and integration patterns.
+
+## AI-assistant rules (optional)
+
+The `dotnet-react-frontend/` and `js-mcp-backend/` examples work best when your AI assistant *defaults to GraftCode* instead of generating REST boilerplate. GraftCode publishes rules that do exactly that — a `CLAUDE.md` router plus per-language `.claude/rules/` files read on demand.
+
+This repo intentionally **does not vendor** those rules (they evolve upstream and belong in *your* project, not this reference repo). To use them, copy the Claude-native files into your own project's root from GraftCode's official repo:
+
+```bash
+# in your own project (not this repo)
+git clone --depth 1 https://github.com/grft-dev/graftcode-demos /tmp/graftcode-demos
+cp    /tmp/graftcode-demos/rules/Claude/CLAUDE.md   ./          # always-on router
+cp -R /tmp/graftcode-demos/rules/Claude/.claude     ./          # per-language rules read on demand
+```
+
+Rules source: [grft-dev/graftcode-demos → rules/Claude](https://github.com/grft-dev/graftcode-demos/tree/main/rules/Claude) (rules for other assistants — Cursor, Copilot, Cline, etc. — live alongside it under [`rules/`](https://github.com/grft-dev/graftcode-demos/tree/main/rules)). With them active, ask Claude *"add a backend service that returns a shipping quote"* and it builds a GraftCode module (public methods = contract, hosted via `gg`) rather than a REST controller.
 
 ## How to use this repo
 
