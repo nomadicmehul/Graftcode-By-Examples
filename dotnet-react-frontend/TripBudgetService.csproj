@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- AssemblyName drives the graft package name & namespace:
+         NuGet  -> graft.nuget.tripbudgetservice
+         npm    -> @graft/nuget-tripbudgetservice -->
+    <AssemblyName>TripBudgetService</AssemblyName>
+  </PropertyGroup>
+
+</Project>
