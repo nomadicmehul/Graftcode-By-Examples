@@ -8,6 +8,10 @@ Bonus: cross-language — a .NET backend called from a TypeScript/React frontend
 > This repo doesn't vendor those rules; add them to your own project from
 > [grft-dev/graftcode-demos/rules](https://github.com/grft-dev/graftcode-demos/tree/main/rules)
 > (see the root [README](../README.md#ai-assistant-rules-optional)).
+>
+> 🧪 Want to see the difference for yourself? **[`seed/`](seed/)** has this same backend class with
+> neutral comments, so you can ask your assistant the identical prompt with and without the rules and
+> compare what it writes.
 
 ## Prerequisites
 - **Docker (running)** and **Node.js**.
