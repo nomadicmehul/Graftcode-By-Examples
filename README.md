@@ -20,8 +20,8 @@ The goal of this repo is to serve as a practical reference for:
 | Folder | Description |
 | :--- | :--- |
 | [`py-ai-backend/`](py-ai-backend/) | Python energy-price calculator exposed as an MCP server, both as a local `FastMCP` script and via Docker + the GraftCode Gateway. Follows the [Expose MCP (Python) quick-start](https://academy.graftcode.com/quick-start/expose-mcp/python). |
-| [`dotnet-react-frontend/`](dotnet-react-frontend/) | **Frontend → Backend.** A React app calls a .NET `TripBudget` method as a typed npm package (a "Graft") — cross-language, no REST client, no DTOs, no OpenAPI. |
-| [`js-mcp-backend/`](js-mcp-backend/) | **AI (MCP) → Backend.** A plain JS `TripBudget` module is auto-exposed as MCP tools; Claude discovers and calls the real methods — no MCP server code, no schemas. |
+| [`dotnet-react-frontend/`](dotnet-react-frontend/) | **Frontend → Backend.** A React app calls a .NET `TripBudget` method as a typed npm package (a "Graft") — cross-language, no REST client, no DTOs, no OpenAPI. Includes a [`seed/`](dotnet-react-frontend/seed/) folder for the with-vs-without rules test. |
+| [`js-mcp-backend/`](js-mcp-backend/) | **AI (MCP) → Backend.** A plain JS `TripBudget` module is auto-exposed as MCP tools; Claude discovers and calls the real methods — no MCP server code, no schemas. Includes a [`seed/`](js-mcp-backend/seed/) folder for the with-vs-without rules test. |
 
 More examples will be added over time as I explore additional GraftCode features and integration patterns.
 
@@ -38,7 +38,9 @@ cp    /tmp/graftcode-demos/rules/Claude/CLAUDE.md   ./          # always-on rout
 cp -R /tmp/graftcode-demos/rules/Claude/.claude     ./          # per-language rules read on demand
 ```
 
-Rules source: [grft-dev/graftcode-demos → rules/Claude](https://github.com/grft-dev/graftcode-demos/tree/main/rules/Claude) (rules for other assistants — Cursor, Copilot, Cline, etc. — live alongside it under [`rules/`](https://github.com/grft-dev/graftcode-demos/tree/main/rules)). With them active, ask Claude *"add a backend service that returns a shipping quote"* and it builds a GraftCode module (public methods = contract, hosted via `gg`) rather than a REST controller.
+Rules source: [grft-dev/graftcode-demos → rules/Claude](https://github.com/grft-dev/graftcode-demos/tree/main/rules/Claude) (rules for other assistants — Cursor, Copilot, Cline, etc. — live alongside it under [`rules/`](https://github.com/grft-dev/graftcode-demos/tree/main/rules)).
+
+Want to see what difference the rules actually make? Each example ships a **`seed/`** folder — the same backend with neutral comments — so you can ask an identical prompt with and without them and compare the result. See [`dotnet-react-frontend/seed/`](dotnet-react-frontend/seed/) or [`js-mcp-backend/seed/`](js-mcp-backend/seed/).
 
 ## How to use this repo
 
