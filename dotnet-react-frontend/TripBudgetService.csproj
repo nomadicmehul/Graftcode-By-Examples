@@ -10,4 +10,12 @@
     <AssemblyName>TripBudgetService</AssemblyName>
   </PropertyGroup>
 
+  <!-- seed/ holds a neutral-comment copy of TripBudget.cs for the with-vs-without
+       rules experiment. A class library globs **/*.cs recursively, so without this
+       exclusion it compiles both copies → CS0101 "already contains a definition". -->
+  <ItemGroup>
+    <Compile Remove="seed/**" />
+    <None Remove="seed/**" />
+  </ItemGroup>
+
 </Project>

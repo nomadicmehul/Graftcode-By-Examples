@@ -26,4 +26,30 @@ public class TripBudget
         double spending = nights * DailySpendPerTraveler * travelers;
         return lodging + spending;
     }
+
+    // Grafts aren't limited to primitives — a whole object crosses the boundary too.
+    // In stateless mode the entire DTO arrives by value in ONE round-trip, so the
+    // consumer reads its fields synchronously (no await per field).
+    public static TripEstimate EstimateBreakdown(int nights, double nightlyRate, int travelers)
+    {
+        double lodging = nights * nightlyRate;
+        double spending = nights * DailySpendPerTraveler * travelers;
+        return new TripEstimate
+        {
+            Lodging = lodging,
+            Spending = spending,
+            Total = lodging + spending,
+            Summary = $"{nights} nights for {travelers} traveler(s)"
+        };
+    }
+}
+
+// A plain DTO: primitives + strings only, so it maps cleanly into every
+// consuming language. No DateTime, no List<T>, no framework types.
+public class TripEstimate
+{
+    public double Lodging { get; set; }
+    public double Spending { get; set; }
+    public double Total { get; set; }
+    public string Summary { get; set; } = "";
 }
